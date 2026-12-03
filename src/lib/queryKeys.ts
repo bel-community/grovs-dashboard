@@ -33,6 +33,12 @@ export const queryKeys = {
       [...queryKeys.projects.detail(projectId), "pathAvailable", path] as const,
     randomPath: (projectId: string) =>
       [...queryKeys.projects.detail(projectId), "randomPath"] as const,
+    trackingValues: (projectId: string, source: string) =>
+      [
+        ...queryKeys.projects.detail(projectId),
+        "trackingValues",
+        source,
+      ] as const,
     campaigns: (projectId: string, params?: GetCampaignsParams) =>
       [...queryKeys.projects.detail(projectId), "campaigns", params] as const,
     campaignMetrics: (projectId: string, params?: DateRangeQuery) =>
@@ -287,5 +293,10 @@ export const queryKeys = {
 
   mcp: {
     tokens: ["mcp", "tokens"] as const,
+  },
+
+  // Global to the installation, not scoped to a project or instance.
+  trackingSources: {
+    all: ["trackingSources"] as const,
   },
 } as const;

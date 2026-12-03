@@ -48,6 +48,13 @@ describe("queryKeys", () => {
         "p1",
         "randomPath",
       ]);
+      expect(queryKeys.projects.trackingValues("p1", "social")).toEqual([
+        "projects",
+        "p1",
+        "trackingValues",
+        "social",
+      ]);
+      expect(queryKeys.trackingSources.all).toEqual(["trackingSources"]);
       expect(queryKeys.projects.linksByIds("p1", { ids: ["1"] })).toEqual([
         "projects",
         "p1",

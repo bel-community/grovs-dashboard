@@ -1,3 +1,5 @@
+import type { LinkSourceKind } from "./trackingSource";
+
 export interface PaginatedResponse<T> {
   data: T[];
   total: number;
@@ -57,6 +59,8 @@ export interface DownloadCSVPayload {
   sdk: boolean;
   start_date: string;
   end_date?: string;
+  // Absent = every kind.
+  source_kinds?: LinkSourceKind[];
 }
 
 export interface EventsSortedPayload {

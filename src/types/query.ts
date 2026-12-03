@@ -1,3 +1,5 @@
+import type { LinkSourceKind } from "./trackingSource";
+
 export interface DateRangeQuery {
   start_date: string;
   end_date?: string;
@@ -26,6 +28,8 @@ export interface GetLinksParams {
   campaign_id?: string;
   per_page?: number;
   platform?: string;
+  // Absent = every kind.
+  source_kinds?: LinkSourceKind[];
 }
 
 export type GetVisitorsParams = PaginatedQuery;

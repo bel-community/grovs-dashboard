@@ -1,7 +1,12 @@
 import type { AxiosResponse } from "axios";
 import { DELETE, GET, PATCH, POST } from "@/lib/api";
 import { config } from "@/lib/config";
-import type { Link, GetLinksParams, LinksByIdsPayload } from "@/types";
+import type {
+  Link,
+  GetLinksParams,
+  LinksByIdsPayload,
+  TrackingValues,
+} from "@/types";
 
 // --- Response types ---
 
@@ -86,6 +91,18 @@ export const availablePathAPICall = async (
   return POST(
     config.apiPath + `/projects/${instanceId}/links/check_path`,
     data
+  );
+};
+
+// Mediums and campaigns already used with `source` in the project, most used
+// first.
+export const getTrackingValuesAPICall = async (
+  instanceId: string,
+  source: string
+): Promise<AxiosResponse<TrackingValues>> => {
+  return GET(
+    config.apiPath +
+      `/projects/${instanceId}/links/tracking_values?source=${encodeURIComponent(source)}`
   );
 };
 

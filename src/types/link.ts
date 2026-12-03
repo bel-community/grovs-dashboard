@@ -1,3 +1,5 @@
+import type { LinkSourceKind } from "./trackingSource";
+
 export interface RedirectURL {
   url?: string;
   open_app_if_installed?: boolean;
@@ -27,6 +29,11 @@ export interface Link {
   tracking_campaign?: string;
   tracking_medium?: string;
   tracking_source?: string;
+  // Kind of the link's tracking_source in the global sources list.
+  source_kind?: LinkSourceKind;
+  // Resolved source name ("same as" applied); the raw source (or null) when
+  // the link is unclassified.
+  source_label?: string | null;
   campaign_id?: string;
   total_views: number;
   total_opens: number;

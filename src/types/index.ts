@@ -31,6 +31,16 @@ export type {
 export { isUnlimitedRetentionPlan } from "./instance";
 export type { User, UserRole, AuthResponse } from "./user";
 export type { Link, DashboardLink, RedirectURL } from "./link";
+export type {
+  TrackingSourceKind,
+  LinkSourceKind,
+  TrackingSource,
+  UnclassifiedTrackingSource,
+  TrackingSourcesList,
+  CreateTrackingSourcePayload,
+  UpdateTrackingSourcePayload,
+  TrackingValues,
+} from "./trackingSource";
 export type { Campaign } from "./campaign";
 export type {
   Notification,

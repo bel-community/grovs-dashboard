@@ -28,6 +28,7 @@ import Image from "next/image";
 import type { SortType } from "@/types";
 import { LinkData } from "@/app/(protected)/dynamic_links/links/page";
 import { Badge } from "@/components/ui/badge";
+import SourceKindBadge from "@/components/tracking_sources/SourceKindBadge";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { formatCurrencyFromCents } from "@/utils/formatCurrency";
 import { useTheme } from "next-themes";
@@ -71,6 +72,21 @@ export const getLinksTableColumns = (
       </Button>
     ),
     cell: ({ row }) => <span>{row.original.name}</span>,
+  },
+  {
+    accessorKey: "source",
+    header: () => <span className="px-3">Source</span>,
+    cell: ({ row }) => {
+      const { source_kind: kind, source_label: label } = row.original;
+      if (!kind) return null;
+
+      return (
+        <div className="flex items-center gap-2 px-3">
+          {label && <span>{label}</span>}
+          {kind !== "marketing" && <SourceKindBadge kind={kind} />}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "tags",

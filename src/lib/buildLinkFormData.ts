@@ -106,12 +106,15 @@ export function buildLinkFormData(params: BuildFormDataParams): FormData {
     if (cid != null && cid !== "") formData.append("campaign_id", cid);
   }
 
-  if (params.utmCampaign?.length > 0)
-    formData.append("tracking_campaign", params.utmCampaign);
-  if (params.utmMedium?.length > 0)
-    formData.append("tracking_medium", params.utmMedium);
-  if (params.utmSource?.length > 0)
-    formData.append("tracking_source", params.utmSource);
+  // On edit an empty value is sent too: the API only changes what it receives.
+  const tracking = {
+    tracking_campaign: params.utmCampaign,
+    tracking_medium: params.utmMedium,
+    tracking_source: params.utmSource,
+  };
+  for (const [key, value] of Object.entries(tracking)) {
+    if (value || params.mode === "edit") formData.append(key, value ?? "");
+  }
 
   return formData;
 }

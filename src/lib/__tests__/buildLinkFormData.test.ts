@@ -27,6 +27,14 @@ const baseParams: BuildFormDataParams = {
   mode: "create",
 };
 
+describe("buildLinkFormData tracking", () => {
+  it("omits empty tracking on create and sends it on edit to clear it", () => {
+    expect(buildLinkFormData(baseParams).has("tracking_source")).toBe(false);
+    const edit = buildLinkFormData({ ...baseParams, mode: "edit" });
+    expect(edit.get("tracking_source")).toBe("");
+  });
+});
+
 describe("buildLinkFormData clipboard flags", () => {
   it("omits both flags when the link inherits the project defaults", () => {
     const formData = buildLinkFormData(baseParams);

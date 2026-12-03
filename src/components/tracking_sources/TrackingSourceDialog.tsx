@@ -94,9 +94,10 @@ const TrackingSourceForm = ({
   const hasAliases =
     !!editing && sources.some((s) => s.same_as_id === editing.id);
 
-  const trimmedName = name.trim();
+  // A name that comes from links is kept as is: it has to match them exactly.
+  const newName = mode.type === "classify" ? mode.name : name.trim();
   const valid =
-    trimmedName.length > 0 &&
+    name.trim().length > 0 &&
     (relation === "kind" ? kind !== "" : sameAsId !== "");
 
   const handleSave = async () => {
@@ -114,8 +115,8 @@ const TrackingSourceForm = ({
       } else {
         await createMutation.mutateAsync(
           relation === "kind"
-            ? { name: trimmedName, kind: kind as TrackingSourceKind }
-            : { name: trimmedName, same_as_id: Number(sameAsId) }
+            ? { name: newName, kind: kind as TrackingSourceKind }
+            : { name: newName, same_as_id: Number(sameAsId) }
         );
         showSuccessNotification("Source added");
       }

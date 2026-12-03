@@ -60,11 +60,14 @@ export default function SuggestionCombobox({
   };
 
   return (
+    // modal: it opens inside a dialog, which would block scrolling the list.
     <Popover
+      modal
       open={open}
       onOpenChange={(next) => {
-        setOpen(next);
-        if (!next) setSearch("");
+        // Leaving the field keeps what was typed, like a plain input.
+        if (!next && typed) choose(typed);
+        else setOpen(next);
       }}
     >
       <PopoverTrigger asChild>
@@ -84,6 +87,11 @@ export default function SuggestionCombobox({
       <PopoverContent
         className="w-[var(--radix-popover-trigger-width)] p-0"
         align="start"
+        onEscapeKeyDown={(e) => {
+          e.preventDefault();
+          setSearch("");
+          setOpen(false);
+        }}
       >
         <Command>
           <CommandInput

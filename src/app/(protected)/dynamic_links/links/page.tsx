@@ -47,7 +47,6 @@ import type {
 import SourceKindsFilter from "@/components/common/source-kinds-filter";
 import { DEFAULT_LINK_SOURCE_KINDS } from "@/constants/TrackingSourceOptions";
 import {
-  isDefaultSourceKinds,
   parseSourceKinds,
   serializeSourceKinds,
   sourceKindsParam,
@@ -150,6 +149,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
   const columnOptions = [
     { label: "Views", value: "views" },
     { label: "Installs", value: "installs" },
+    { label: "Source", value: "source" },
     { label: "Tags", value: "tags" },
     { label: "Opens", value: "opens" },
     { label: "Reinstalls", value: "reinstalls" },
@@ -164,6 +164,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
   const [selectedColumns, setSelectedColumns] = useState<string[]>([
     "ads_platform",
     "title",
+    "source",
     "tags",
     "views",
     "opens",
@@ -244,6 +245,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
     const baseColumns = [
       "ads_platform",
       "title",
+      "source",
       "tags",
       "views",
       "opens",
@@ -395,7 +397,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
                   searchTerm !== "" ||
                   adsFilter !== "" ||
                   platform !== "" ||
-                  !isDefaultSourceKinds(sourceKinds)
+                  sourceKindsFilter !== undefined
                 }
                 onCreateLink={() =>
                   openLinkDialog({

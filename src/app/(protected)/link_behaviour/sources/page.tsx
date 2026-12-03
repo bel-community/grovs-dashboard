@@ -223,51 +223,45 @@ const SourcesPage = () => {
                     />
                   ) : (
                     unclassified.map((item) => (
-                      <TableRow key={item.name || "__empty__"}>
+                      <TableRow key={item.name}>
                         <TableCell className="font-medium">
-                          {item.name || (
-                            <span className="text-muted-foreground font-normal">
-                              No source
-                            </span>
-                          )}
+                          {item.name}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">
                           {item.links_count}
                         </TableCell>
                         <TableCell>
-                          {item.name && (
-                            <div className="flex justify-end gap-2">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() =>
-                                  setDialogMode({
-                                    type: "classify",
-                                    name: item.name,
-                                    relation: "kind",
-                                  })
-                                }
-                              >
-                                <Plus className="size-3.5" />
-                                Add to list
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                disabled={!canAlias}
-                                onClick={() =>
-                                  setDialogMode({
-                                    type: "classify",
-                                    name: item.name,
-                                    relation: "same_as",
-                                  })
-                                }
-                              >
-                                <Link2 className="size-3.5" />
-                                Same as…
-                              </Button>
-                            </div>
-                          )}
+                          <div className="flex justify-end gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() =>
+                                setDialogMode({
+                                  type: "classify",
+                                  name: item.name,
+                                  relation: "kind",
+                                })
+                              }
+                            >
+                              <Plus className="size-3.5" />
+                              Add to list
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled={!canAlias}
+                              onClick={() =>
+                                setDialogMode({
+                                  type: "classify",
+                                  name: item.name,
+                                  relation: "same_as",
+                                })
+                              }
+                            >
+                              <Link2 className="size-3.5" />
+                              Same as…
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))

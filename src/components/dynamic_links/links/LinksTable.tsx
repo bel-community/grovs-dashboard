@@ -48,7 +48,6 @@ const LinksTable = ({
         return undefined;
       }}
       cellClassName={(id) => {
-        if (id === "source") return "w-[50px] max-w-[50px]";
         if (id === "title")
           return "max-w-[300px] truncate overflow-hidden text-ellipsis";
         return undefined;

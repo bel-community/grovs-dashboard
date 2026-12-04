@@ -38,7 +38,19 @@ import { adsFilterList, platformsFilterList } from "@/constants/FilterOptions";
 import AppHeader from "@/components/layout/app-header";
 import { useGlobalLinkDialog } from "@/context/useLinkDialogContext";
 import { PaginationFooter } from "@/components/common/pagination-footer";
-import type { Link, GetLinksParams } from "@/types";
+import type {
+  Link,
+  GetLinksParams,
+  DownloadCSVPayload,
+  LinkSourceKind,
+} from "@/types";
+import SourceKindsFilter from "@/components/common/source-kinds-filter";
+import { DEFAULT_LINK_SOURCE_KINDS } from "@/constants/TrackingSourceOptions";
+import {
+  parseSourceKinds,
+  serializeSourceKinds,
+  sourceKindsParam,
+} from "@/lib/sourceKindsFilter";
 import { useRouter } from "next/navigation";
 import ActionConfirm from "@/components/common/action-confirm";
 import { useTableParams } from "@/hooks/useTableParams";
@@ -76,6 +88,22 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
 
   const [linksType, setLinksType] = useUrlState("status", ACTIVE);
   const [adsFilter, setAdsFilter] = useUrlState("adsFilter", "");
+  const [sourceKinds, setSourceKindsUrl] = useUrlState<LinkSourceKind[]>(
+    "sourceKinds",
+    DEFAULT_LINK_SOURCE_KINDS,
+    { parse: parseSourceKinds, serialize: serializeSourceKinds }
+  );
+  const setSourceKinds = useCallback(
+    (kinds: LinkSourceKind[]) => {
+      setSourceKindsUrl(kinds);
+      setPage(1);
+    },
+    [setSourceKindsUrl, setPage]
+  );
+  const sourceKindsFilter = useMemo(
+    () => sourceKindsParam(sourceKinds),
+    [sourceKinds]
+  );
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false);
 
   const linksQueryParams = useMemo(() => {
@@ -91,6 +119,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
     };
     if (campaignId) params.campaign_id = campaignId;
     if (adsFilter !== "") params.ads_platform = adsFilter;
+    if (sourceKindsFilter) params.source_kinds = sourceKindsFilter;
     if (platform !== "") params.platform = platform;
     if (searchTerm !== "") params.term = searchTerm;
     if (dateRange.to) params.end_date = formatApiEndOfDay(dateRange.to);
@@ -104,6 +133,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
     rowsPerPage,
     campaignId,
     adsFilter,
+    sourceKindsFilter,
     platform,
     searchTerm,
   ]);
@@ -119,6 +149,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
   const columnOptions = [
     { label: "Views", value: "views" },
     { label: "Installs", value: "installs" },
+    { label: "Source", value: "source" },
     { label: "Tags", value: "tags" },
     { label: "Opens", value: "opens" },
     { label: "Reinstalls", value: "reinstalls" },
@@ -133,6 +164,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
   const [selectedColumns, setSelectedColumns] = useState<string[]>([
     "ads_platform",
     "title",
+    "source",
     "tags",
     "views",
     "opens",
@@ -149,16 +181,15 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
   }, [linksQuery]);
 
   const handleDownloadCSV = async () => {
-    const dataObject: {
-      active: boolean;
-      sdk: boolean;
-      start_date: string;
-      end_date?: string;
-    } = {
+    const dataObject: DownloadCSVPayload = {
       active: linksType === ACTIVE,
       sdk: false,
       start_date: formatApiDate(dateRange!.from!),
     };
+
+    if (sourceKindsFilter) {
+      dataObject.source_kinds = sourceKindsFilter;
+    }
 
     if (dateRange?.to) {
       dataObject.end_date = formatApiDate(dateRange.to!);
@@ -214,6 +245,7 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
     const baseColumns = [
       "ads_platform",
       "title",
+      "source",
       "tags",
       "views",
       "opens",
@@ -292,6 +324,11 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
                   selectListTitle="Link type"
                 />
 
+                <SourceKindsFilter
+                  selected={sourceKinds}
+                  setSelected={setSourceKinds}
+                />
+
                 <AdsPlatformSelect
                   platformAdsOptions={platformsFilterList}
                   selectedAdsPlatform={platform}
@@ -357,7 +394,10 @@ const LinksPage = ({ campaignId }: { campaignId?: string }) => {
                 isCampaign={!!campaignId}
                 isArchived={linksType === ARCHIVED}
                 hasFilters={
-                  searchTerm !== "" || adsFilter !== "" || platform !== ""
+                  searchTerm !== "" ||
+                  adsFilter !== "" ||
+                  platform !== "" ||
+                  sourceKindsFilter !== undefined
                 }
                 onCreateLink={() =>
                   openLinkDialog({
